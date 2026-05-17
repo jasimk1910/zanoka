@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zanoka Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css?v=2">
+    <style>
+        body { background: var(--bg-light); color: var(--text-light); }
+        .dashboard-container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .dashboard-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--gold); padding-bottom: 1.5rem; margin-bottom: 2rem; }
+        .dashboard-header h1 { font-family: var(--font-heading); color: var(--gold); }
+        .btn { padding: 0.8rem 1.5rem; border-radius: 30px; border: none; font-weight: 600; font-family: var(--font-body); cursor: pointer; transition: 0.3s; }
+        .btn-logout { background: transparent; border: 1px solid #f87171; color: #f87171; }
+        .btn-logout:hover { background: #f87171; color: #fff; }
+        .btn-add { background: var(--gold); color: var(--primary-bg); }
+        .btn-add:hover { background: #cbb27a; transform: translateY(-2px); }
+        
+        /* Form Section */
+        .admin-section { background: rgba(8,33,21,0.6); border: 1px solid rgba(212,175,55,0.2); border-radius: 12px; padding: 2rem; margin-bottom: 2rem; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+        .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+        .form-group label { color: var(--gold); font-size: 0.9rem; font-weight: 500; }
+        .form-group input, .form-group select, .form-group textarea { padding: 0.8rem; border-radius: 6px; border: 1px solid rgba(212,175,55,0.3); background: rgba(14,45,29,0.8); color: #fff; font-family: var(--font-body); }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--gold); }
+        
+        /* Table details */
+        .table-responsive { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { padding: 1rem; text-align: left; border-bottom: 1px solid rgba(212,175,55,0.1); }
+        th { color: var(--gold); font-weight: 600; font-family: var(--font-body); }
+        .action-btns button { padding: 0.4rem 0.8rem; margin-right: 0.5rem; border: none; border-radius: 4px; cursor: pointer; font-size: 0.85rem; font-family: var(--font-body); transition: 0.2s; }
+        .btn-edit { background: #60a5fa; color: #111; }
+        .btn-edit:hover { background: #3b82f6; }
+        .btn-delete { background: #f87171; color: #111; }
+        .btn-delete:hover { background: #ef4444; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1 id="main-dashboard-title">Zanoka Admin Dashboard</h1>
+            <button class="btn btn-logout" id="logout-btn">Logout</button>
+        </div>
+
+        <nav class="dashboard-tabs" style="display:flex; justify-content:center; gap:1.5rem; padding: 1.5rem; background:rgba(8,33,21,0.8); border-bottom: 2px solid var(--gold); margin-bottom: 2rem; border-radius: 8px;">
+            <button class="btn tab-btn active" id="tab-menu" onclick="switchTab('menu')" style="background:var(--gold); color:var(--primary-bg); font-size: 1.1rem; padding: 0.8rem 2rem;">Menu</button>
+            <button class="btn tab-btn" id="tab-gallery" onclick="switchTab('gallery')" style="background:transparent; color:var(--gold); border:2px solid var(--gold); font-size: 1.1rem; padding: 0.8rem 2rem;">Gallery</button>
+        </nav>
+
+        <!-- Menu Dashboard Container -->
+        <div id="menu-container" style="display: block;">
+            <div class="admin-section">
+                <h2 style="color:var(--text-light); margin-bottom:1.5rem; font-family:var(--font-heading);" id="form-title">Add New Menu Item</h2>
+            <form id="menu-form">
+                <input type="hidden" id="item-id">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Item Name</label>
+                        <input type="text" id="name" required placeholder="e.g. Beef Hyderabadi Biriyani">
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="category">
+                            <option value="">-- Select or leave empty --</option>
+                            <option value="Welcome Drinks">Welcome Drinks</option>
+                            <option value="Starters">Starters</option>
+                            <option value="Bread Station">Bread Station</option>
+                            <option value="Rice Items">Rice Items</option>
+                            <option value="Gravy & Semi-Gravy">Gravy & Semi-Gravy</option>
+                            <option value="Dry Items">Dry Items</option>
+                            <option value="Traditional Sadya">Traditional Sadya</option>
+                            <option value="Pasta & Spaghetti">Pasta & Spaghetti</option>
+                            <option value="Salad Bar">Salad Bar</option>
+                            <option value="Desserts & Accompaniments">Desserts & Accompaniments</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Type</label>
+                        <select id="type" required>
+                            <option value="Veg">Veg</option>
+                            <option value="Non-Veg">Non-Veg</option>
+                            <option value="Drinks">Drinks</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="margin-top: 2rem; display:flex; gap:1rem;">
+                    <button type="submit" class="btn btn-add" id="submit-btn">Save Item</button>
+                    <button type="button" class="btn" id="cancel-btn" style="display:none; background:#555; color:#fff;">Cancel Edit</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="admin-section">
+            <h2 style="color:var(--text-light); margin-bottom:1rem; font-family:var(--font-heading);">Current Menu Items</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Type</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="menu-table-body">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        </div> <!-- End Menu Container -->
+        
+        <!-- Gallery Dashboard Container -->
+        <div id="gallery-dashboard" style="display: none;">
+            <div style="margin-bottom: 2rem; text-align: center;">
+                <h1 style="color:var(--gold); font-family:var(--font-heading); font-size: 2.2rem;">Gallery Dashboard</h1>
+            </div>
+            <div class="admin-section">
+                <h2 style="color:var(--text-light); margin-bottom:1.5rem; font-family:var(--font-heading);" id="gallery-form-title">Add Gallery Image</h2>
+                <form id="gallery-form">
+                    <div class="form-grid">
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label>Image URL</label>
+                            <input type="text" id="gallery_image_url" required placeholder="https://...">
+                        </div>
+                    </div>
+                    <div style="margin-top: 1.5rem; display:flex; gap:1rem;">
+                        <button type="submit" class="btn btn-add" id="gallery-submit-btn">Add Gallery Image</button>
+                        <button type="button" class="btn" id="gallery-cancel-btn" style="display:none; background:#555; color:#fff;">Cancel Edit</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="admin-section">
+                <h2 style="color:var(--text-light); margin-bottom:1rem; font-family:var(--font-heading);">Current Gallery Images</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Preview</th>
+                                <th>Image URL</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="gallery-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div> <!-- End Gallery Container -->
+        
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <script src="../js/supabase-config.js"></script>
+    <script src="admin.js?v=2"></script>
+</body>
+</html>
